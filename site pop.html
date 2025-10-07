@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POP Interativo - Higienização de Canis e Gatis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals with Medical Green Accent -->
+    <!-- Application Structure Plan: The application is structured as an interactive training guide, moving from general concepts to specific actions. It starts with an 'Overview' to establish why the POP is important. Then, it flows into 'Preparation & Materials' as a checklist, mimicking real-world prep. The core is the 'Step-by-Step Procedure', designed as an interactive stepper to focus the user on one task at a time, enhancing comprehension. A unique 'Interactive Cleaning Order' section visually demonstrates the critical concept of contamination flow. Finally, a 'Verification Checklist' simulates the documentation process. This task-oriented flow was chosen over a simple document replica to make the procedure more engaging, memorable, and easier to learn for veterinary staff. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Core concepts of a POP (Function, Importance). -> Goal: Inform. -> Viz/Presentation: Styled info cards with icons. -> Interaction: Static display for clarity. -> Justification: Breaks down dense text into digestible key takeaways. -> Library/Method: HTML/CSS (Tailwind).
+        - Report Info: List of materials needed. -> Goal: Organize/Prepare. -> Viz/Presentation: Interactive checklist grouped by category. -> Interaction: Hover effects on items. -> Justification: Engages the user in the preparation phase and is more intuitive than a static list. -> Library/Method: HTML/CSS.
+        - Report Info: The 6-step cleaning process. -> Goal: Guide/Train. -> Viz/Presentation: An interactive stepper where one step is shown at a time. -> Interaction: "Anterior" and "Próximo" buttons navigate through steps. -> Justification: Prevents cognitive overload by focusing the user on a single action, which is ideal for procedural training. -> Library/Method: Vanilla JS, HTML, CSS.
+        - Report Info: Cleaning order (healthy -> sick). -> Goal: Demonstrate a critical process. -> Viz/Presentation: A simplified visual diagram of different areas. -> Interaction: A button triggers a CSS animation to show the correct flow with arrows. -> Justification: Visual representation is far more effective for teaching a directional process than text alone. -> Library/Method: Vanilla JS, HTML, CSS animations.
+        - Report Info: Final checklist for registration. -> Goal: Simulate documentation. -> Viz/Presentation: An interactive form. -> Interaction: Users can click checkboxes. -> Justification: Provides a practical, interactive conclusion to the procedure. -> Library/Method: HTML/CSS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+        }
+        .flow-arrow {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .flow-arrow.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl text-emerald-600">🐾</span>
+                <h1 class="text-xl md:text-2xl font-bold text-stone-700">POP Interativo: Higienização</h1>
+            </div>
+            <div class="hidden md:flex space-x-4">
+                <a href="#visao-geral" class="text-stone-600 hover:text-emerald-600 transition">Visão Geral</a>
+                <a href="#preparacao" class="text-stone-600 hover:text-emerald-600 transition">Preparação</a>
+                <a href="#procedimento" class="text-stone-600 hover:text-emerald-600 transition">Procedimento</a>
+                <a href="#ordem-limpeza" class="text-stone-600 hover:text-emerald-600 transition">Ordem de Limpeza</a>
+                <a href="#checklist" class="text-stone-600 hover:text-emerald-600 transition">Checklist</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 md:py-12">
+
+        <!-- Section 1: Visão Geral -->
+        <section id="visao-geral" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-2 text-emerald-700">Garantindo um Ambiente Seguro e Saudável</h2>
+            <p class="text-center text-lg text-stone-600 max-w-3xl mx-auto mb-10">
+                Este Procedimento Operacional Padrão (POP) é um guia essencial para a higienização e desinfecção de canis e gatis. O objetivo é padronizar as rotinas para proteger a saúde dos animais e da equipe, prevenindo a disseminação de doenças.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-emerald-500">
+                    <h3 class="font-bold text-xl mb-2 text-stone-800">Padronização</h3>
+                    <p class="text-stone-600">Garante que todos os profissionais realizem a limpeza da mesma forma, mantendo um alto padrão de qualidade e consistência, independentemente de quem execute a tarefa.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-emerald-500">
+                    <h3 class="font-bold text-xl mb-2 text-stone-800">Biossegurança</h3>
+                    <p class="text-stone-600">Reduz drasticamente o risco de contaminação cruzada e surtos de doenças contagiosas (como parvovirose e cinomose), protegendo a vida dos animais abrigados.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-emerald-500">
+                    <h3 class="font-bold text-xl mb-2 text-stone-800">Rastreabilidade</h3>
+                    <p class="text-stone-600">Cria um registro claro de "quem fez, o quê e como", o que é fundamental para auditorias, conformidade legal e melhoria contínua dos processos de cuidado animal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Preparação e Materiais -->
+        <section id="preparacao" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-8 text-emerald-700">Preparação e Materiais Necessários</h2>
+             <p class="text-center text-lg text-stone-600 max-w-3xl mx-auto mb-10">
+                O sucesso da higienização começa com a preparação correta. Antes de iniciar, certifique-se de que todos os materiais e equipamentos de proteção estão disponíveis e em bom estado. A organização prévia evita interrupções e garante a segurança durante todo o processo.
+            </p>
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="font-bold text-lg mb-3 border-b pb-2">🛡️ Equipamentos de Proteção (EPIs)</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li>Luvas de borracha</li>
+                            <li>Botas impermeáveis</li>
+                            <li>Avental impermeável</li>
+                            <li>Máscara e Óculos de proteção</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-3 border-b pb-2">🧹 Itens de Limpeza</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li>Vassoura, rodo e pá</li>
+                            <li>Baldes (mínimo 2, de cores diferentes)</li>
+                            <li>Escova de cerdas duras</li>
+                            <li>Panos limpos ou descartáveis</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-3 border-b pb-2">🧪 Produtos Químicos</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li>Detergente neutro</li>
+                            <li>Desinfetante de amplo espectro</li>
+                            <li>Sacos de lixo (infectante e comum)</li>
+                        </ul>
+                         <p class="text-sm text-emerald-800 mt-2 p-2 bg-emerald-50 rounded-md">Nota: Utilize um balde para a solução com detergente e outro para o desinfetante para evitar contaminação química.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Procedimento Passo a Passo -->
+        <section id="procedimento" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-8 text-emerald-700">O Procedimento Passo a Passo</h2>
+            <p class="text-center text-lg text-stone-600 max-w-3xl mx-auto mb-10">
+               Siga cada etapa cuidadosamente para garantir uma desinfecção completa e eficaz. Cada passo foi desenhado para maximizar a segurança e a limpeza, construindo sobre a etapa anterior. Pular ou alterar a ordem pode comprometer todo o processo.
+            </p>
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+                <div id="stepper-container" class="relative">
+                    <!-- Step 1 -->
+                    <div id="step-1" class="step-content active">
+                        <span class="text-sm font-bold text-emerald-600">PASSO 1 de 6</span>
+                        <h3 class="text-2xl font-bold my-2">Preparação do Ambiente</h3>
+                        <p class="text-stone-600 mb-4">Retire os animais para um local seguro. Vista todos os EPIs obrigatórios (luvas, botas, avental, máscara). Prepare os materiais e soluções químicas de acordo com as diluições recomendadas.</p>
+                        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-r-lg">
+                            <p><span class="font-bold">Ponto Crítico:</span> O uso correto de EPIs é a primeira barreira de proteção. Não inicie sem eles.</p>
+                        </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div id="step-2" class="step-content">
+                        <span class="text-sm font-bold text-emerald-600">PASSO 2 de 6</span>
+                        <h3 class="text-2xl font-bold my-2">Remoção de Resíduos Sólidos</h3>
+                        <p class="text-stone-600 mb-4">Remova mecanicamente toda a matéria orgânica visível (fezes, urina, restos de comida) com pá e vassoura. Descarte em saco de lixo apropriado.</p>
+                        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-r-lg">
+                            <p><span class="font-bold">Ponto Crítico:</span> **NUNCA** use jatos de água nesta fase. Isso aerosoliza os patógenos e espalha a contaminação pelo ambiente.</p>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div id="step-3" class="step-content">
+                         <span class="text-sm font-bold text-emerald-600">PASSO 3 de 6</span>
+                        <h3 class="text-2xl font-bold my-2">Lavagem com Detergente</h3>
+                        <p class="text-stone-600 mb-4">Aplique a solução de água e detergente neutro em todas as superfícies (piso, paredes, grades). Esfregue vigorosamente com uma escova para remover a sujeira aderida. Enxágue abundantemente.</p>
+                         <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-r-lg">
+                            <p><span class="font-bold">Ponto Crítico:</span> A matéria orgânica inativa a maioria dos desinfetantes. Esta etapa de lavagem é essencial para que a desinfecção funcione.</p>
+                        </div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div id="step-4" class="step-content">
+                        <span class="text-sm font-bold text-emerald-600">PASSO 4 de 6</span>
+                        <h3 class="text-2xl font-bold my-2">Desinfecção</h3>
+                        <p class="text-stone-600 mb-4">Com as superfícies já limpas, aplique a solução desinfetante. Certifique-se de cobrir toda a área. Deixe o produto agir pelo tempo de contato especificado pelo fabricante (geralmente 10-15 minutos).</p>
+                        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-r-lg">
+                            <p><span class="font-bold">Ponto Crítico:</span> Respeitar o tempo de contato é vital. Retirar o produto antes do tempo anula sua eficácia.</p>
+                        </div>
+                    </div>
+                    <!-- Step 5 -->
+                    <div id="step-5" class="step-content">
+                         <span class="text-sm font-bold text-emerald-600">PASSO 5 de 6</span>
+                        <h3 class="text-2xl font-bold my-2">Enxágue Final e Secagem</h3>
+                        <p class="text-stone-600 mb-4">Se necessário (verificar instrução do produto), enxágue as superfícies para remover o desinfetante. Use um rodo para retirar o excesso de água e seque completamente o ambiente com panos limpos.</p>
+                        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-r-lg">
+                            <p><span class="font-bold">Ponto Crítico:</span> A umidade favorece a proliferação de microrganismos. Um ambiente seco é um ambiente mais seguro.</p>
+                        </div>
+                    </div>
+                    <!-- Step 6 -->
+                    <div id="step-6" class="step-content">
+                        <span class="text-sm font-bold text-emerald-600">PASSO 6 de 6</span>
+                        <h3 class="text-2xl font-bold my-2">Finalização e Retorno dos Animais</h3>
+                        <p class="text-stone-600 mb-4">Limpe e desinfete todos os utensílios (comedouros, bebedouros). Após garantir que o ambiente está completamente seco e ventilado, os animais podem retornar em segurança.</p>
+                        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded-r-lg">
+                            <p><span class="font-bold">Ponto Crítico:</span> Certifique-se de que não há resíduos de produtos químicos que possam causar intoxicação nos animais.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center mt-8 pt-4 border-t">
+                    <button id="prev-step" class="bg-stone-200 text-stone-700 font-bold py-2 px-4 rounded-lg hover:bg-stone-300 transition disabled:opacity-50 disabled:cursor-not-allowed">Anterior</button>
+                    <div id="step-indicator" class="text-stone-600">1 / 6</div>
+                    <button id="next-step" class="bg-emerald-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-emerald-700 transition">Próximo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Ordem de Limpeza -->
+        <section id="ordem-limpeza" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-8 text-emerald-700">Fluxo Correto: Prevenindo Contaminação Cruzada</h2>
+            <p class="text-center text-lg text-stone-600 max-w-3xl mx-auto mb-10">
+                A ordem em que as áreas são limpas é um dos pilares da biossegurança. Iniciar pelas áreas de menor risco e terminar nas de maior risco impede que os microrganismos sejam transportados de um local para outro. Clique abaixo para visualizar o fluxo correto.
+            </p>
+            <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-0">
+                    <div class="p-6 border-2 border-green-400 rounded-lg w-48 text-center">
+                        <h3 class="font-bold text-green-700">1. ÁREA DE SADIOS</h3>
+                        <p class="text-sm">Animais saudáveis, sem sinais de doença.</p>
+                    </div>
+                    <div class="text-3xl text-stone-400 font-light mx-4 flow-arrow" id="arrow1">→</div>
+                    <div class="p-6 border-2 border-orange-400 rounded-lg w-48 text-center">
+                        <h3 class="font-bold text-orange-700">2. ÁREA DE OBSERVAÇÃO</h3>
+                        <p class="text-sm">Animais recém-chegados ou em quarentena.</p>
+                    </div>
+                    <div class="text-3xl text-stone-400 font-light mx-4 flow-arrow" id="arrow2">→</div>
+                    <div class="p-6 border-2 border-red-500 rounded-lg w-48 text-center">
+                        <h3 class="font-bold text-red-700">3. ÁREA DE ISOLAMENTO</h3>
+                        <p class="text-sm">Animais com doenças contagiosas confirmadas.</p>
+                    </div>
+                </div>
+                <button id="start-flow" class="mt-8 bg-emerald-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-emerald-700 transition">Visualizar Fluxo</button>
+            </div>
+        </section>
+        
+        <!-- Section 5: Checklist -->
+        <section id="checklist" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-8 text-emerald-700">Checklist de Verificação Final</h2>
+            <p class="text-center text-lg text-stone-600 max-w-3xl mx-auto mb-10">
+               A documentação é a etapa final que garante a rastreabilidade. Use este checklist para confirmar que todos os passos foram concluídos corretamente antes de registrar a atividade. A responsabilidade e o cuidado no registro refletem o profissionalismo do serviço.
+            </p>
+            <div class="bg-white p-8 rounded-lg shadow-lg max-w-2xl mx-auto">
+                 <form>
+                    <div class="space-y-4">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                            <span class="ml-3 text-stone-700">EPIs foram utilizados corretamente durante todo o processo.</span>
+                        </label>
+                         <label class="flex items-center">
+                            <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                            <span class="ml-3 text-stone-700">Resíduos sólidos foram removidos antes do uso de água.</span>
+                        </label>
+                         <label class="flex items-center">
+                            <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                            <span class="ml-3 text-stone-700">Lavagem com detergente foi realizada para remover a matéria orgânica.</span>
+                        </label>
+                         <label class="flex items-center">
+                            <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                            <span class="ml-3 text-stone-700">Tempo de contato do desinfetante foi respeitado.</span>
+                        </label>
+                         <label class="flex items-center">
+                            <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                            <span class="ml-3 text-stone-700">Ambiente foi completamente seco antes do retorno dos animais.</span>
+                        </label>
+                         <label class="flex items-center">
+                            <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                            <span class="ml-3 text-stone-700">Utensílios (comedouros, etc.) foram higienizados separadamente.</span>
+                        </label>
+                    </div>
+                     <div class="mt-8 pt-4 border-t">
+                        <p class="text-center text-sm text-stone-600">Após verificar todos os itens, realize o registro no documento oficial, incluindo data, hora e assinatura.</p>
+                    </div>
+                 </form>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-stone-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-4 text-center">
+            <p>&copy; 2025 POP Interativo de Biossegurança Veterinária. Versão 1.0</p>
+        </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Stepper logic
+    const prevBtn = document.getElementById('prev-step');
+    const nextBtn = document.getElementById('next-step');
+    const stepIndicator = document.getElementById('step-indicator');
+    const steps = document.querySelectorAll('.step-content');
+    const totalSteps = steps.length;
+    let currentStep = 1;
+
+    function updateStepper() {
+        steps.forEach(step => step.classList.remove('active'));
+        document.getElementById(`step-${currentStep}`).classList.add('active');
+        stepIndicator.textContent = `${currentStep} / ${totalSteps}`;
+        prevBtn.disabled = currentStep === 1;
+        nextBtn.disabled = currentStep === totalSteps;
+
+        if (currentStep === totalSteps) {
+            nextBtn.textContent = 'Finalizado';
+        } else {
+            nextBtn.textContent = 'Próximo';
+        }
+    }
+
+    nextBtn.addEventListener('click', () => {
+        if (currentStep < totalSteps) {
+            currentStep++;
+            updateStepper();
+        }
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (currentStep > 1) {
+            currentStep--;
+            updateStepper();
+        }
+    });
+
+    updateStepper();
+
+    // Cleaning Flow logic
+    const startFlowBtn = document.getElementById('start-flow');
+    const arrow1 = document.getElementById('arrow1');
+    const arrow2 = document.getElementById('arrow2');
+    startFlowBtn.addEventListener('click', () => {
+        arrow1.classList.remove('visible');
+        arrow2.classList.remove('visible');
+        
+        setTimeout(() => {
+            arrow1.classList.add('visible');
+        }, 100);
+        
+        setTimeout(() => {
+            arrow2.classList.add('visible');
+        }, 600);
+    });
+    
+    // Smooth scrolling for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+});
+</script>
+
+</body>
+</html>
